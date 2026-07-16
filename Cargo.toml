@@ -1,0 +1,35 @@
+[package]
+name = "openwheel"
+version = "0.1.0-alpha"
+edition = "2024"
+description = "Ultra-low latency G29 racing wheel to X-Plane 12 autothrust throttle quadrant"
+license = "MIT"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# evdev for G29 input + force feedback
+evdev = "0.13"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Terminal UI
+ratatui = "0.29"
+crossterm = "0.28"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Timing / utilities
+chrono = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

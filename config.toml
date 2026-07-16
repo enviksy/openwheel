@@ -1,0 +1,64 @@
+# OpenWheel Alpha Configuration
+# ─────────────────────────────────────────────────────────────────
+
+[xplane]
+# X-Plane 12 UDP host and port
+ip = "127.0.0.1"
+port = 49000
+
+# How often to send throttle updates (Hz)
+send_rate_hz = 60
+
+# How often to request dataref updates from X-Plane (Hz)
+receive_rate_hz = 30
+
+# Whether to send throttle commands to X-Plane via UDP.
+# NOTE: Set this to true and UNBIND your G29 wheel axis natively in X-Plane's joystick settings!
+# This is required to prevent X-Plane from overriding the autothrottle when the motor moves the wheel.
+send_throttle = true
+
+[device]
+# G29 device path (leave empty for auto-detect)
+# Auto-detect scans /dev/input/by-id/ for "Logitech_G29"
+path = ""
+
+# Force feedback gain (0-100, percentage of max motor strength)
+ff_gain = 80
+
+# Polling interval in microseconds (2000 = 2ms for <10ms round-trip)
+poll_interval_us = 2000
+
+[throttle]
+# Throttle mapping curve: "linear", "exponential", or "scurve"
+curve = "linear"
+
+# Exponential curve exponent (only used when curve = "exponential")
+exponent = 2.0
+
+# S-curve midpoint and steepness (only used when curve = "scurve")
+scurve_midpoint = 0.5
+scurve_steepness = 6.0
+
+# Dead zone at both ends of rotation (degrees)
+dead_zone_degrees = 5.0
+
+# Wheel rotation range to use for throttle mapping (degrees)
+# The G29 has ~900° total rotation. This defines the usable arc.
+rotation_range = 900.0
+
+# Invert throttle direction (swap 0%↔100%)
+invert = false
+
+# Motorized Autothrottle Servo Gains
+# servo_p: Proportional gain (determines how aggressively the motor moves to the target position)
+# servo_d: Derivative gain (acts as dampening/friction to prevent overshoot and grinding)
+servo_p = 2.0
+servo_d = 5.0
+
+[ui]
+# TUI refresh rate in Hz (60 = 16ms per frame)
+refresh_rate_hz = 60
+
+[logging]
+# Log level: "debug", "info", "warn", "error"
+level = "info"
