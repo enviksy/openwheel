@@ -173,4 +173,4 @@ Open an issue first if it's a bigger change, so we're not duplicating effort.
 
 ## License
 
-MIT. Do what you want with it, just don't blame me if your force feedback motor decides to have opinions.
+The UNLICENCE. Do what you want with it, just don't blame me if your force feedback motor decides to have opinions.
